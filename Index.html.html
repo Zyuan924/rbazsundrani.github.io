@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arbaz Akbarali Sundrani – BCA Student & Developer</title>
+<meta name="claude:search" content="Animated personal portfolio of Arbaz Akbarali Sundrani, a 21-year-old BCA student at D Y Patil University. A sliding banner, clickable skill cards, and two computer-vision projects: an AI Virtual Painter and a YOLO Object Detection System. Red and black theme with a robot logo.">
+<style>
+:root{--bg:#050505;--panel:#120808;--red:#e1131f;--red2:#ff4b55;--text:#f5eeee;--muted:#b9a4a4;--line:#3a1013;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;
+background-image:radial-gradient(circle at 80% -10%,rgba(225,19,31,.28),transparent 45%)}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:rgba(5,5,5,.92);border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;gap:18px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:auto;text-decoration:none}
+nav a.l{color:var(--muted);text-decoration:none;font-size:.95rem;position:relative}
+nav a.l::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:var(--red);transition:width .3s}
+nav a.l:hover,nav a.l:focus-visible{color:var(--red2)}
+nav a.l:hover::after{width:100%}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.hero{padding:44px 0 36px;text-align:center}
+.botbox{position:relative;width:150px;margin:0 auto 14px}
+.logo{width:150px;height:150px;display:block;cursor:pointer;filter:drop-shadow(0 0 22px rgba(225,19,31,.55));animation:float 3.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.logo.hop{animation:hop .8s}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-30px) rotate(-10deg)}60%{transform:translateY(0) rotate(10deg)}100%{transform:rotate(0)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.ant{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.bubble{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%) scale(0);background:var(--red);color:#fff;padding:6px 12px;border-radius:14px;font-size:.85rem;white-space:nowrap;transition:transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.bubble.show{transform:translate(-50%,-100%) scale(1)}
+.slider{overflow:hidden;max-width:760px;margin:0 auto;cursor:pointer}
+.track{display:flex;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.slide{flex:0 0 100%;padding:6px 10px;display:flex;flex-direction:column;justify-content:center;min-height:130px}
+.slide h1,.slide h2.big{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.12;margin:0 0 8px;letter-spacing:-.02em;border:0;padding:0}
+.slide h1 span,.slide h2.big span{color:var(--red)}
+.slide p{margin:0;color:var(--muted);font-size:1.1rem}
+.dots{display:flex;gap:10px;justify-content:center;margin:14px 0 22px}
+.dots button{width:12px;height:12px;border-radius:6px;border:0;background:#4a1519;padding:0;cursor:pointer;transition:width .4s,background .4s}
+.dots button.on{width:34px;background:var(--red)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn,.rip{position:relative;overflow:hidden}
+.btn{padding:11px 22px;border-radius:6px;border:2px solid var(--red);text-decoration:none;font-weight:600;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.p{background:var(--red)}
+.btn:hover{background:var(--red2);border-color:var(--red2);transform:translateY(-3px);box-shadow:0 8px 20px rgba(225,19,31,.4)}
+.btn:active{transform:scale(.94)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rp .6s linear;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin:0 0 20px;padding-left:14px;border-left:5px solid var(--red)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.facts div{background:#0b0505;border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .25s,border-color .25s}
+.facts div:hover{transform:translateY(-4px);border-color:var(--red)}
+.facts div:active{transform:scale(.95) rotate(-1deg)}
+.facts b{display:block;color:var(--red2);font-size:.85rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.skill,.proj{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%;transition:transform .25s,border-color .25s,box-shadow .25s}
+.skill:hover,.proj:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 12px 28px rgba(225,19,31,.25)}
+.skill:active,.proj:active{transform:scale(.97)}
+.skill h3,.proj h3{margin:0 0 6px;font-size:1.1rem;color:var(--red2)}
+.skill p,.proj p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.more{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s,margin .5s;color:var(--text);font-size:.92rem}
+.skill.open .more{max-height:140px;opacity:1;margin-top:12px}
+.bar{height:8px;background:#2a0b0e;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--red2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{border:1px solid var(--red);border-radius:20px;padding:2px 11px;font-size:.8rem;color:var(--red2)}
+.proj .ico{font-size:2rem;display:inline-block;transition:transform .5s}
+.proj:hover .ico{transform:rotate(360deg) scale(1.2)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.contact>a,.cc{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;overflow-wrap:anywhere;transition:transform .25s,border-color .25s}
+.contact>a:hover,.cc:hover{border-color:var(--red);transform:translateY(-4px)}
+.cc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;transition:transform .25s,border-color .25s}
+.cc .v{font-size:1.15rem;margin:2px 0 10px;overflow-wrap:anywhere}
+.cc .acts{display:flex;flex-wrap:wrap;gap:8px}
+.ca{border:1px solid var(--red);background:transparent;color:#fff;border-radius:6px;padding:6px 12px;font:600 .85rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.ca.f{background:var(--red)}
+.ca:hover{background:var(--red2);transform:translateY(-2px)}
+.ca:active{transform:scale(.93)}
+.contact b{display:block;color:var(--red2);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
+.rv{opacity:0;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.l{transform:translateX(-70px)}.rv.r{transform:translateX(70px)}
+.rv.in{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex;animation:fade .3s}
+.modal .box{background:var(--panel);border:2px solid var(--red);border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:26px;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.5) rotate(-4deg);opacity:0}}
+.modal h3{margin:0 0 8px;color:var(--red2);font-size:1.4rem}
+.modal ul{padding-left:20px;color:var(--muted)}
+.modal li{margin-bottom:4px}
+.x{float:right;background:var(--red);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-weight:600}
+.sc{float:right;font-style:normal;font-size:.9rem;background:var(--red);color:#fff;border-radius:20px;padding:1px 10px}.gh{display:inline-block;margin-top:10px;padding:10px 18px;background:var(--red);color:#fff;border-radius:6px;text-decoration:none;font-weight:600}.gh:hover{background:var(--red2)}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--red);pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#top" aria-label="Arbaz home">
+<svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="30" width="56" height="46" rx="10" fill="#e1131f"/><circle cx="40" cy="52" r="7" fill="#050505"/><circle cx="60" cy="52" r="7" fill="#050505"/><rect x="48" y="14" width="4" height="16" fill="#e1131f"/><circle cx="50" cy="12" r="5" fill="#e1131f"/></svg>
+Arbaz</a>
+<a class="l" href="#about">About</a><a class="l" href="#skills">Skills</a><a class="l" href="#projects">Projects</a><a class="l" href="#contact">Contact</a>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div class="botbox">
+<div class="bubble" id="bubble">Hi! Click me again 🤖</div>
+<svg class="logo" id="bot" viewBox="0 0 200 200" role="img" aria-label="Robot logo, click to wave">
+<line x1="100" y1="22" x2="100" y2="50" stroke="#e1131f" stroke-width="6"/>
+<circle class="ant" cx="100" cy="18" r="9" fill="#ff4b55"/>
+<rect x="30" y="80" width="14" height="40" rx="5" fill="#e1131f"/>
+<rect x="156" y="80" width="14" height="40" rx="5" fill="#e1131f"/>
+<rect x="44" y="50" width="112" height="100" rx="22" fill="#120808" stroke="#e1131f" stroke-width="6"/>
+<rect x="60" y="72" width="80" height="40" rx="12" fill="#050505" stroke="#e1131f" stroke-width="3"/>
+<ellipse class="eye" cx="82" cy="92" rx="10" ry="11" fill="#ff4b55"/>
+<ellipse class="eye" cx="118" cy="92" rx="10" ry="11" fill="#ff4b55"/>
+<rect x="76" y="125" width="48" height="10" rx="5" fill="#e1131f"/>
+<rect x="84" y="125" width="4" height="10" fill="#050505"/><rect x="98" y="125" width="4" height="10" fill="#050505"/><rect x="112" y="125" width="4" height="10" fill="#050505"/>
+<rect x="76" y="156" width="48" height="26" rx="8" fill="#e1131f"/>
+</svg>
+</div>
+
+<div class="slider" id="slider" title="Click to slide">
+<div class="track" id="track">
+<div class="slide"><h1>Arbaz Akbarali <span>Sundrani</span></h1></div>
+<div class="slide"><h2 class="big">BCA Student at <span>D Y Patil University</span></h2></div>
+<div class="slide"><h2 class="big">C++ · Python · <span>Robotics & IoT</span></h2></div>
+<div class="slide"><h2 class="big">Web Developer & <span>Data Analyst</span></h2></div>
+</div></div>
+<div class="dots" id="dots"></div>
+<div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+
+<section id="about"><div class="wrap">
+<h2 class="rv l">About me</h2>
+<div class="card rv r">
+<p style="margin:0">I am a 21-year-old student pursuing a Bachelor of Computer Applications (BCA). I enjoy writing programs, making hardware smart with IoT and robotics, and building computer-vision projects that see and react to the real world. Click a box below to see it spin.</p>
+<div class="facts" id="facts">
+<div><b>Name</b>Arbaz Akbarali Sundrani</div>
+<div><b>Age</b>21</div>
+<div><b>Academics</b>BCA (pursuing)</div>
+<div><b>University</b>D Y Patil University</div>
+</div></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2 class="rv l">Skills <small style="font-size:.9rem;color:var(--muted)">(click a card)</small></h2>
+<div class="grid">
+<button class="skill rv l" data-w="80"><h3>C++ <em class="sc">8/10</em></h3><p>Object-oriented programming and problem solving.</p><div class="bar"><i></i></div><div class="more">Classes, pointers, data structures and algorithms for solving coding problems.</div></button>
+<button class="skill rv r" data-w="70"><h3>Python <em class="sc">7/10</em></h3><p>Scripting, automation and data work.</p><div class="bar"><i></i></div><div class="more">Used in both of my projects below, with OpenCV, MediaPipe, NumPy and YOLO.</div></button>
+<button class="skill rv l" data-w="75"><h3>Robotics and IoT <em class="sc">7.5/10</em></h3><p>Connecting sensors, boards and machines.</p><div class="bar"><i></i></div><div class="more">Making hardware read sensors and react, plus computer vision that can guide robots.</div></button>
+<button class="skill rv r" data-w="80"><h3>Web development <em class="sc">8/10</em></h3><p>Building responsive websites.</p><div class="bar"><i></i></div><div class="more">HTML, CSS and JavaScript pages that look good on phones and desktops.</div></button>
+<button class="skill rv l" data-w="80"><h3>Data analysis <em class="sc">8/10</em></h3><p>Cleaning, exploring and presenting data.</p><div class="bar"><i></i></div><div class="more">Turning raw data into clear charts and conclusions.</div></button>
+</div></div></section>
+
+<section id="projects"><div class="wrap">
+<h2 class="rv l">Projects <small style="font-size:.9rem;color:var(--muted)">(click to open)</small></h2>
+<div class="grid">
+<button class="proj rv l" data-p="paint"><span class="ico">🎨</span><h3>AI Virtual Painter</h3><p>Draw in the air with your index finger. A webcam tracks your hand and paints on screen.</p><div class="tags"><span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>NumPy</span></div></button>
+<button class="proj rv r" data-p="detect"><span class="ico">👁️</span><h3>Object Detection System</h3><p>Real-time object recognition from a live webcam using a pretrained YOLOv8 model.</p><div class="tags"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Ultralytics</span></div></button>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+<h2 class="rv l">Contact</h2>
+<div class="contact rv r">
+<div class="cc"><b>Phone</b><div class="v">8879246476</div><div class="acts"><a class="ca f" href="tel:+918879246476" target="_top">Call</a><a class="ca" href="https://wa.me/918879246476?text=Hi%20Arbaz%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a><button class="ca" data-copy="8879246476">Copy</button></div></div>
+<div class="cc"><b>Alternate phone</b><div class="v">7045305378</div><div class="acts"><a class="ca f" href="tel:+917045305378" target="_top">Call</a><a class="ca" href="https://wa.me/917045305378?text=Hi%20Arbaz%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a><button class="ca" data-copy="7045305378">Copy</button></div></div>
+<div class="cc"><b>Email</b><div class="v">5595arbazkhan@gmail.com</div><div class="acts"><a class="ca f" href="https://mail.google.com/mail/?view=cm&fs=1&to=5595arbazkhan@gmail.com&su=Hello%20Arbaz&body=Hi%20Arbaz%2C%0A%0A" target="_blank" rel="noopener">Write in Gmail</a><a class="ca" href="mailto:5595arbazkhan@gmail.com?subject=Hello%20Arbaz" target="_top">Mail app</a><button class="ca" data-copy="5595arbazkhan@gmail.com">Copy</button></div></div>
+<a href="https://github.com/Zyuan924" target="_blank" rel="noopener"><b>GitHub</b>github.com/Zyuan924</a>
+</div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Arbaz Akbarali Sundrani</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+
+<script>
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* sliding banner */
+var track=$('#track'),slides=$$('.slide'),dots=$('#dots'),idx=0,timer;
+slides.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=function(e){e.stopPropagation();go(i);};dots.appendChild(b)});
+function go(i){idx=(i+slides.length)%slides.length;track.style.transform='translateX(-'+idx*100+'%)';$$('button',dots).forEach(function(d,k){d.classList.toggle('on',k===idx)});clearInterval(timer);timer=setInterval(function(){go(idx+1)},3200)}
+$('#slider').onclick=function(){go(idx+1)};
+go(0);
+
+/* robot click */
+var bot=$('#bot'),bub=$('#bubble'),msgs=['Hi! I am Arbaz\'s robot 🤖','Beep boop! Scroll down 👇','Check out his projects!','Python + C++ powered ⚡'],mi=0;
+function wave(){bot.classList.remove('hop');void bot.getBoundingClientRect();bot.classList.add('hop');bub.textContent=msgs[mi++%msgs.length];bub.classList.add('show');clearTimeout(wave.t);wave.t=setTimeout(function(){bub.classList.remove('show')},2200)}
+bot.onclick=wave;
+
+/* scroll reveal + skill bars */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var b=$('.bar i',e.target);if(b)b.style.width=e.target.dataset.w+'%';io.unobserve(e.target)}})},{threshold:.15});
+$$('.rv').forEach(function(el){io.observe(el)});
+
+/* skill cards expand */
+$$('.skill').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open');var b=$('.bar i',c);b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition='';b.style.width=c.dataset.w+'%'})});
+
+/* fact boxes spin */
+$$('#facts div').forEach(function(d){d.addEventListener('click',function(){if(!reduce)d.animate([{transform:'rotateX(0)'},{transform:'rotateX(360deg) scale(1.08)'},{transform:'rotateX(360deg)'}],{duration:700,easing:'ease-in-out'})})});
+
+/* ripple on buttons and cards */
+document.addEventListener('click',function(e){var t=e.target.closest('.btn,.skill,.proj');if(!t||reduce)return;var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='ripple';sp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(sp);setTimeout(function(){sp.remove()},600)});
+
+/* red sparks on every click */
+document.addEventListener('click',function(e){if(reduce)return;for(var i=0;i<12;i++){var s=document.createElement('div');s.className='spark';s.style.left=e.clientX-4+'px';s.style.top=e.clientY-4+'px';document.body.appendChild(s);var a=Math.PI*2*i/12,d=30+Math.random()*40;s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(0)',opacity:0}],{duration:600+Math.random()*300,easing:'ease-out'}).onfinish=(function(n){return function(){n.remove()}})(s)}});
+
+/* copy buttons */
+$$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy,done=function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1500)};try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}})});
+
+/* project modals */
+var P={paint:{t:'🎨 AI Virtual Painter',d:'A hand-tracking paint app. Your webcam sees your hand and you draw on the screen without touching anything.',l:['Uses MediaPipe Hands to find 21 hand landmarks in real time','Draws when the index fingertip is raised above the middle fingertip','Keys 1 to 5 change the colour (blue, green, red, cyan, eraser)','Press C to clear the canvas and Q to quit','Built with Python, OpenCV and NumPy','File: AIVirtualPainter.py'],g:'https://github.com/Zyuan924/AI-Virtual-Painter'},
+detect:{t:'👁️ Object Detection System',d:'A live object recognition system that names things your webcam sees, using a pretrained YOLOv8 nano model.',l:['Loads the yolov8n.pt model with Ultralytics','Reads frames from the webcam with OpenCV and resizes them to 640x480','Runs on a normal CPU by predicting at an image size of 320','Shows only detections with at least 40% confidence','Draws labelled boxes on the live video','File: ObjectDetectionSystem.py'],g:'https://github.com/Zyuan924/Object-Detection-System'}};
+var m=$('#modal'),mb=$('#mbox');
+$$('.proj').forEach(function(c){c.addEventListener('click',function(){var p=P[c.dataset.p];mb.innerHTML='<button class="x" id="cx">Close</button><h3>'+p.t+'</h3><p style="color:var(--muted)">'+p.d+'</p><ul>'+p.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><a class="gh" target="_blank" rel="noopener" href="'+p.g+'">View on GitHub</a>';m.classList.add('show');$('#cx').onclick=close;$('#cx').focus()})});
+function close(){m.classList.remove('show')}
+m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
